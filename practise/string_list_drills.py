@@ -53,6 +53,48 @@ for raw_term in (case_text or "").split(";"):
 print(unique_reactions)
 print(serious_flags)
 
+# Question 1: Slicing, Sorting & enumerate()
+# You have a list of reported adverse events in the order they were logged:
+# Python
+# events = ["dizziness", "Hepatotoxicity", "nausea", "Acute Kidney Injury", "rash"]
+# Your Task:
+# Print the first and last event using indexing.
+# Create a new list top_3 containing only the first 3 events using slicing.
+# Create a new alphabetically sorted list sorted_events (ignoring uppercase/lowercase differences) without modifying the original events list.
+# Loop through sorted_events using enumerate() (starting at 1) and print a numbered list.
+# Expected Output:
+# Plaintext
+# First: dizziness | Last: rash
+# Top 3: ['dizziness', 'Hepatotoxicity', 'nausea']
+# 1. Acute Kidney Injury
+# 2. dizziness
+# 3. Hepatotoxicity
+# 4. nausea
+# 5. rash
 
+events = ["dizziness", "Hepatotoxicity", "nausea", "Acute Kidney Injury", "rash"]
+print(f"First: {events[0]} | Last: {events[-1]}")
+top_3 = events[0:3]
+print(f"Top 3: {top_3}")
+sorted_events = sorted(events, key=str.lower)
+for idx,event in enumerate(sorted_events, start=1):
+    print(f"{idx}. {event}")
 
-
+# Question 3: Avoiding the Shallow Copy Trap
+# You have a nested list representing two PV cases and their reactions:
+# Python
+# original_cases = [["Nausea", "Headache"], ["Rash"]]
+# Your Task:
+# Create a completely independent copy called updated_cases so that modifying an inner list does not affect original_cases.
+# Append "Hepatotoxicity" to the second case (["Rash"]) inside updated_cases.
+# Print both original_cases and updated_cases to verify original_cases is untouched.
+# Expected Output:
+# Plaintext
+# Original: [['Nausea', 'Headache'], ['Rash']]
+# Updated:  [['Nausea', 'Headache'], ['Rash', 'Hepatotoxicity']]
+import copy 
+original_cases = [["Nausea", "Headache"], ["Rash"]]
+updated_cases = copy.deepcopy(original_cases)
+updated_cases[1].append("Hepatotoxicity")
+print(updated_cases)
+print(original_cases)
