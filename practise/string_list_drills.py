@@ -98,3 +98,102 @@ updated_cases = copy.deepcopy(original_cases)
 updated_cases[1].append("Hepatotoxicity")
 print(updated_cases)
 print(original_cases)
+
+# Question 3 (Lists Mastery): Multi-Case Batch Summary
+#
+# Given a nested list of cases, where each item is a list of reaction strings,
+# an empty list [], or None:
+#
+# cases = [
+#     ["  nausea ", "HEADACHE"],
+#     ["Hepatotoxicity", "nausea", "  fatigue "],
+#     [],
+#     None,
+#     ["RASH", "Dizziness", "Nausea"],
+# ]
+#
+# Write a Python script that:
+# 1. Loops through `cases` using `enumerate(..., start=1)`:
+#    - Cleans each reaction (strips whitespace and converts to Title Case).
+#    - Safely handles empty lists ([]) and None without crashing.
+#    - Prints each case on one line using `", ".join(...)`, or prints
+#      "No reactions reported" if the case has no valid reactions.
+# 2. Collects every cleaned reaction across all cases into one flat list
+#    called `all_reactions` (keep duplicates).
+# 3. Sorts `all_reactions` alphabetically using `sorted(...)` and prints:
+#    - Total reaction count
+#    - First 3 sorted reactions (using slicing `[:3]`)
+#    - Last sorted reaction (using `[-1]`, safely guarded if empty)
+#
+# Expected Output:
+# Case 1: Nausea, Headache
+# Case 2: Hepatotoxicity, Nausea, Fatigue
+# Case 3: No reactions reported
+# Case 4: No reactions reported
+# Case 5: Rash, Dizziness, Nausea
+#
+# Total reactions: 8
+# First 3 sorted: ['Dizziness', 'Fatigue', 'Headache']
+# Last sorted: Rash
+
+cases = [
+    ["  nausea ", "HEADACHE"],
+    ["Hepatotoxicity", "nausea", "  fatigue "],
+    [],
+    None,
+    ["RASH", "Dizziness", "Nausea"],
+]
+all_reactions =[]
+# Write your solution below:
+for idx,case in enumerate(cases or [],start=1):
+    case_reactions=[]
+    for reaction in case or []:
+        if not reaction:
+            continue
+        display_reaction = reaction.strip().title()
+        if display_reaction:
+            case_reactions.append(display_reaction)
+            all_reactions.append(display_reaction)
+    if case_reactions:
+        print(f"Case {idx}: {", ".join(case_reactions)}")
+    else:
+        print(f"Case {idx}: No reactions reported")
+print(f"\nTotal reactions: {len(all_reactions)}")
+sorted_reactions = sorted(all_reactions,key=str.lower)
+print(f"First 3 sorted: {sorted_reactions[:3]}")
+if sorted_reactions:
+    print(f"Last sorted: {sorted_reactions[-1]}")
+else:
+    print("Last sorted: None")
+
+#Another better solution
+
+cases = [
+    ["  nausea ", "HEADACHE"],
+    ["Hepatotoxicity", "nausea", "  fatigue "],
+    [],
+    None,
+    ["RASH", "Dizziness", "Nausea"],
+]
+
+all_reactions = []
+
+for idx, case in enumerate(cases or [], start=1):
+    case_reactions = [
+        reaction.strip().title()
+        for reaction in (case or [])
+        if reaction and reaction.strip()
+    ]
+    all_reactions.extend(case_reactions)
+
+    summary = ", ".join(case_reactions) if case_reactions else "No reactions reported"
+    print(f"Case {idx}: {summary}")
+
+sorted_reactions = sorted(all_reactions, key=str.lower)
+last_reaction = sorted_reactions[-1] if sorted_reactions else "None"
+
+print(f"\nTotal reactions: {len(all_reactions)}")
+print(f"First 3 sorted: {sorted_reactions[:3]}")
+print(f"Last sorted: {last_reaction}")
+
+
