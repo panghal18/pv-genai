@@ -18,3 +18,5 @@
 - 2026-12-07: Added dictionary reference notes (`dict.fromkeys` trap) and started Lesson 5 (Functions & `try/except`).
 - 2026-12-10: Completed Q5 (reusable PV functions: `parse_age`, `is_elderly`, `assess_case`).
 - 2026-12-11: Passed Zero-Hints Boss Challenge (aggregate FAERS batch analyzer combining Lists, Dicts, Functions, per-case PT dedup, and `if __name__ == "__main__":`).
+
+- 2026-12-14: Set up uv + requests/pandas/pytest/ruff; built Q6A to fetch and clean live openFDA FAERS reports for Atorvastatin.
