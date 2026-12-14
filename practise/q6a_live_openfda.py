@@ -49,8 +49,7 @@ if __name__ == "__main__":
     for report in reports :
         if not report:
             continue
-        count_reports +=1
         safetyreportid = report.get("safetyreportid") or "Unknown"
-        is_serious = report.get("serious","Unknown")
+        is_serious = report.get("serious") or "Unknown"
         patient = report.get("patient") or {}
         print(f"Safety Report Id: {safetyreportid} | Serious: {is_serious} | {extract_reactions(patient)}")
